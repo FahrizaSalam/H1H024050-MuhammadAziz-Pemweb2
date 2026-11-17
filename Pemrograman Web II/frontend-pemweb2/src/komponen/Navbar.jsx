@@ -26,6 +26,10 @@ export default function Navbar() {
     const pilihan = e.target.value
     setBackendAktif(pilihan)
     setBackend(pilihan)
+    // Bersihkan sesi backend sebelumnya karena token Sanctum (Laravel) dan JWT (Fiber) berbeda format
+    sessionStorage.removeItem('token')
+    sessionStorage.removeItem('pengguna')
+    navigasi('/login')
   }
 
   async function handleLogout() {
