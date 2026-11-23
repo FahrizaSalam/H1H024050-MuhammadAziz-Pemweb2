@@ -6,14 +6,6 @@
 
 ---
 
-## Praktikum Pemweb II
-
-Pada Modul 9 ini, dilakukan integrasi antara aplikasi sisi klien (*frontend*) berbasis React (Vite) dengan dua implementasi backend yang telah dibangun pada modul-modul sebelumnya, yaitu **Laravel 13 (PHP)** hasil Modul 5 dan **Go Fiber v3** hasil Modul 8.
-
-Integrasi mencakup konfigurasi *Cross-Origin Resource Sharing* (CORS) pada kedua sisi backend, pembuatan klien HTTP menggunakan Axios beserta request dan response interceptor, penanganan autentikasi berbasis token (*sessionStorage*), debounce pada pencarian data, paginasi, dan proteksi rute antarmuka.
-
----
-
 ## Tugas Praktikum
 
 ### 1. Tambahkan halaman formulir tambah mahasiswa lengkap dengan penampilan pesan galat validasi dari server.
