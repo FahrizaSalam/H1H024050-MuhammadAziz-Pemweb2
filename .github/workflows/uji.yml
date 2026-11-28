@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Pemrograman Web II/Fiber/latihan-fiber-api
+        working-directory: Pemrograman Web II/backend/Fiber/latihan-fiber-api
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'
-          cache-dependency-path: Pemrograman Web II/Fiber/latihan-fiber-api/go.sum
+          cache-dependency-path: Pemrograman Web II/backend/Fiber/latihan-fiber-api/go.sum
       - run: go mod download
       - run: go vet ./...
       - run: go test ./... -cover
@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Pemrograman Web II/Laravel
+        working-directory: Pemrograman Web II/backend/Laravel
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -40,14 +40,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Pemrograman Web II/frontend-pemweb2
+        working-directory: Pemrograman Web II/frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
-          cache-dependency-path: Pemrograman Web II/frontend-pemweb2/package-lock.json
+          cache-dependency-path: Pemrograman Web II/frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run build
