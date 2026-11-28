@@ -12,6 +12,7 @@ type Konfigurasi struct {
 	Port         string
 	Lingkungan   string
 	KunciApi     string
+	CorsOrigins  string
 	DbHost       string
 	DbPort       string
 	DbNama       string
@@ -34,6 +35,7 @@ func Muat() Konfigurasi {
 		Port:         ambil("APP_PORT", "3000"),
 		Lingkungan:   ambil("APP_ENV", "local"),
 		KunciApi:     ambil("API_KEY", "kuncirahasia2026"),
+		CorsOrigins:  ambil("CORS_ALLOWED_ORIGINS", "http://localhost:5173"),
 		DbHost:       ambil("DB_HOST", "127.0.0.1"),
 		DbPort:       ambil("DB_PORT", "3306"),
 		DbNama:       ambil("DB_NAME", "pemweb2_fiber"),

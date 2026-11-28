@@ -18,10 +18,10 @@ type PesanGalat struct {
 	Pesan string `json:"pesan"`
 }
 
-// validasiNimFormat memastikan NIM diawali huruf H diikuti angka.
+// validasiNimFormat memastikan NIM diawali huruf H dan diikuti alfanumerik berakhiran angka (mis. H1H024050).
 func validasiNimFormat(fl validator.FieldLevel) bool {
 	nilai := fl.Field().String()
-	cocok, _ := regexp.MatchString(`^H\d+$`, nilai)
+	cocok, _ := regexp.MatchString(`^H[A-Z0-9]*\d+$`, nilai)
 	return cocok
 }
 

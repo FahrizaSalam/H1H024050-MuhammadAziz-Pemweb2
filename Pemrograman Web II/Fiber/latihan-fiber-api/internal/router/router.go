@@ -1,7 +1,10 @@
 package router
 
 import (
+	"time"
+
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/limiter"
 	"latihan-fiber-api/internal/handler"
 	"latihan-fiber-api/internal/middleware"
 )
@@ -16,8 +19,19 @@ func Daftarkan(app *fiber.App) {
 		})
 	})
 
+	pembatasLogin := limiter.New(limiter.Config{
+		Max:        5,
+		Expiration: 1 * time.Minute,
+		LimitReached: func(c fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"sukses": false,
+				"pesan":  "Terlalu banyak percobaan login, coba lagi dalam 1 menit",
+			})
+		},
+	})
+
 	api.Post("/auth/registrasi", handler.Registrasi)
-	api.Post("/auth/login", handler.Login)
+	api.Post("/auth/login", handler.Login, pembatasLogin)
 
 	terlindungi := api.Group("", middleware.Autentikasi())
 	terlindungi.Get("/auth/profil", handler.Profil)
@@ -33,10 +47,10 @@ func Daftarkan(app *fiber.App) {
 
 	matakuliah := api.Group("/matakuliah")
 	matakuliah.Get("/", handler.DaftarMatakuliah)
-	matakuliah.Post("/", handler.BuatMatakuliah)
 	matakuliah.Get("/:id", handler.DetailMatakuliah)
-	matakuliah.Put("/:id", handler.PerbaruiMatakuliah)
-	matakuliah.Delete("/:id", handler.HapusMatakuliah)
+	matakuliah.Post("/", handler.BuatMatakuliah, middleware.Autentikasi(), middleware.HanyaPeran("admin", "dosen"))
+	matakuliah.Put("/:id", handler.PerbaruiMatakuliah, middleware.Autentikasi(), middleware.HanyaPeran("admin", "dosen"))
+	matakuliah.Delete("/:id", handler.HapusMatakuliah, middleware.Autentikasi(), middleware.HanyaPeran("admin"))
 
 	api.Get("/program-studi", handler.DaftarProgramStudi)
 }

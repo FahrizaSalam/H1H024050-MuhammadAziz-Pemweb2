@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"log"
+	"strings"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/cors"
@@ -27,8 +28,13 @@ func main() {
 		ErrorHandler: penanganGalat,
 	})
 
+	asalDiizinkan := strings.Split(konf.CorsOrigins, ",")
+	for i := range asalDiizinkan {
+		asalDiizinkan[i] = strings.TrimSpace(asalDiizinkan[i])
+	}
+
 	app.Use(cors.New(cors.Config{
-		AllowOrigins: []string{"http://localhost:5173"},
+		AllowOrigins: asalDiizinkan,
 		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowHeaders: []string{"Origin", "Content-Type", "Accept", "Authorization", "X-Api-Key"},
 	}))

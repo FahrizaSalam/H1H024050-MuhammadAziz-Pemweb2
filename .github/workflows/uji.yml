@@ -1,0 +1,53 @@
+name: Uji Otomatis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  uji-go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Pemrograman Web II/Fiber/latihan-fiber-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+          cache-dependency-path: Pemrograman Web II/Fiber/latihan-fiber-api/go.sum
+      - run: go mod download
+      - run: go vet ./...
+      - run: go test ./... -cover
+      - run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o bin/api ./cmd/api
+
+  uji-laravel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Pemrograman Web II/Laravel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+      - run: composer install --no-interaction --prefer-dist
+      - run: php artisan test
+
+  uji-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Pemrograman Web II/frontend-pemweb2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: Pemrograman Web II/frontend-pemweb2/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
